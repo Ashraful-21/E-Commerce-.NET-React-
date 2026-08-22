@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Warm cream light theme (Jhuli style) */
+  --bg-primary: #F7F1E5; /* Soft warm cream */
+  --bg-secondary: #FFFDF9; /* Pure warm white */
+  --bg-tertiary: #EBE1D1; /* Slightly darker cream for hover/dividers */
+  
+  --accent: #1E4852; /* Jhuli Signature Deep Teal */
+  --accent-hover: #16363E;
+  --accent-rgb: 30, 72, 82;
+  
+  --primary: #C59F60; /* Elegant gold/bronze accent */
+  --primary-hover: #B48F50;
+  
+  --text-primary: #1E373E; /* Deep forest slate */
+  --text-secondary: #5A7379;
+  --text-muted: #8C9FA3;
+  
+  --border: #E8DFD0;
+  --border-focus: #1E4852;
+  
+  --glass-bg: rgba(255, 253, 249, 0.85);
+  --glass-border: rgba(30, 72, 82, 0.08);
+  
+  --shadow-sm: 0 1px 2px 0 rgba(30, 72, 82, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(30, 72, 82, 0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(30, 72, 82, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(30, 72, 82, 0.12);
+  
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  /* Jhuli Dark Theme override */
+  --bg-primary: #0A0E10;
+  --bg-secondary: #101618;
+  --bg-tertiary: #192124;
+  
+  --accent: #2B6B7A;
+  --accent-hover: #1E4D58;
+  
+  --text-primary: #ECEFF1;
+  --text-secondary: #90A4AE;
+  --text-muted: #5E6D72;
+  
+  --border: rgba(255, 255, 255, 0.05);
+  --border-focus: rgba(43, 107, 122, 0.4);
+  
+  --glass-bg: rgba(16, 22, 24, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+/* Premium Layout Components */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+/* Interactive elements */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px; /* Rounded pill shapes are standard in Jhuli */
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-align: center;
+  user-select: none;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 72, 82, 0.2);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(30, 72, 82, 0.05);
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px; /* Pill input fields */
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  transition: var(--transition-smooth);
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--border-focus);
+}
+
+/* Grids */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Shimmer placeholder */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Toast utility */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 9999;
+}
+
+.toast {
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-xl);
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-success {
+  background: rgba(30, 72, 82, 0.95);
+  border: 1px solid rgba(30, 72, 82, 0.2);
+}
+
+.toast-error {
+  background: rgba(239, 68, 68, 0.95);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%) translateY(20px); opacity: 0; }
+  to { transform: translateX(0) translateY(0); opacity: 1; }
+}
+
+/* Custom premium elements based on Jhuli design */
+.prod-img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover:hover .prod-img {
+  transform: scale(1.04);
+}
+
+.card-hover {
+  transition: var(--transition-smooth);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(30, 72, 82, 0.15) !important;
+  box-shadow: 0 12px 24px rgba(30, 72, 82, 0.08);
+}
+
+/* ProductCard CSS dimensions defaults */
+.product-card-img-wrapper {
+  height: 185px;
+}
+.product-card-body {
+  padding: 1rem;
+}
+.product-card-title {
+  font-size: 0.95rem;
+}
+.product-card-price {
+  font-size: 1.1rem;
+}
+.btn-add-to-cart {
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+}
+
+/* MOBILE RESPONSIVE MEDIA OVERRIDES */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem !important;
+  }
+  
+  /* Grid sizes adjustments for tight display */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+  
+  /* Product Card dimensions overrides for 2 columns grid on mobile */
+  .product-card-img-wrapper {
+    height: 130px !important;
+  }
+  .product-card-body {
+    padding: 0.75rem !important;
+    gap: 0.35rem !important;
+  }
+  .product-card-title {
+    font-size: 0.85rem !important;
+  }
+  .product-card-price {
+    font-size: 0.95rem !important;
+  }
+  .btn-add-to-cart {
+    padding: 0.35rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Adjust typography for mobile compatibility */
+  h1 {
+    font-size: 2rem !important;
+  }
+  h2 {
+    font-size: 1.35rem !important;
+  }
+}
+
+/* Hero Section Split Layout Grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    text-align: center !important;
+  }
+  .hero-grid div {
+    text-align: center !important;
+    align-items: center !important;
+  }
+  .hero-grid .btn-primary {
+    margin: 0 auto;
+  }
+  .hero-grid div div {
+    align-items: center !important;
+  }
+}
+
+
