@@ -1,26 +1,4 @@
-# Node / Frontend
-**/node_modules/
-**/dist/
-**/dist-ssr/
-**/*.local
-**/.env
-**/.env.*
-!**/.env.example
-**/npm-debug.log*
-**/yarn-debug.log*
-**/yarn-error.log*
-**/pnpm-debug.log*
-**/lerna-debug.log*
-
-# Visual Studio / .NET
-**/.vs/
-**/[Bb]in/
-**/[Oo]bj/
-**/*.user
-**/*.suo
-**/*.userosscache
-**/*.sln.docstates
-
-# OS files
-.DS_Store
-Thumbs.db
+.vs/
+bin/
+obj/
+*.user
